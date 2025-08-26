@@ -286,12 +286,20 @@ class _OpenStreetMapState extends State<OpenStreetMap> {
         onTap: (tapPosition, point) => _onMapTap(point),
       ),
       children: [
+        // TileLayer(
+        //   urlTemplate: _showSatellite
+        //       ? 'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
+        //       : 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+        //   userAgentPackageName: 'com.example.app',
+        // ),
         TileLayer(
-          urlTemplate: _showSatellite
-              ? 'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
-              : 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-          userAgentPackageName: 'com.example.app',
-        ),
+  urlTemplate: _showSatellite
+      ? 'https://api.maptiler.com/maps/hybrid/{z}/{x}/{y}.jpg?key=$MapTilerApiKey'
+      : 'https://api.maptiler.com/maps/streets/{z}/{x}/{y}.png?key=$MapTilerApiKey',
+  userAgentPackageName: 'com.example.app',
+  tileProvider: NetworkTileProvider(), // مهم لتفادي مشاكل الكاش
+),
+
         if (_routePoints.isNotEmpty)
           PolylineLayer(
             polylines: [
