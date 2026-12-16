@@ -1,16 +1,20 @@
-# open_street_map
+# 🗺️ OpenStreetMap Demo
 
-A new Flutter project.
+**OpenStreetMap tiles** · **Device location** · **Flutter Map**
 
-## Getting Started
+Start with a map and add device location. This small Flutter demo uses OpenStreetMap tiles through `flutter_map`.
 
-This project is a starting point for a Flutter application.
+## On the map
 
-A few resources to get you started if this is your first Flutter project:
+- Map rendering with flutter_map (OpenStreetMap tiles, no billing account)
+- Device location with the location package
+- HTTP calls for map data
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## 🛠️ Try it locally
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+From the project root, try the commands below. Startup has not been tested for this README.
+
+```bash
+flutter pub get
+flutter run
+```
